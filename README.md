@@ -12,7 +12,7 @@ Pages on a free plan only publishes from a public repository. It holds the pages
 else; the app's source stays private.
 
 ```
-index.html          A small home page linking the two.
+index.html          A home page linking the two, with the story behind Whatcha.
 support/index.html  Contact email and common questions.
 privacy/index.html  The privacy policy.
 style.css           The app's sky, cream card and navy ink (colors from Theme.swift), light and dark.

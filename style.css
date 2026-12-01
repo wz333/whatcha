@@ -87,6 +87,25 @@ a { color: var(--blue); text-underline-offset: 2px; }
 .nav a:hover { background: rgba(255, 255, 255, 0.14); }
 .nav a[aria-current="page"] { background: #0B1A3E; color: #FAF8F3; }
 
+/* The language menu on Support and Privacy. */
+.language {
+  appearance: none;
+  -webkit-appearance: none;
+  color: var(--on-sky);
+  background: rgba(255, 255, 255, 0.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center / 10px 6px;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 28px 6px 12px;
+  font: 600 15px/1.6 var(--sans);
+  cursor: pointer;
+}
+.language option { color: #0D1733; background: #FFFFFF; }
+
+/* Korean breaks between words. */
+/* Japanese keeps a long vowel mark with its word. */
+:lang(ja) { line-break: strict; }
+:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+
 /* Cartoon clouds behind the card, as on Learn (CloudLayer), drawn by sky.js on one fixed
    layer. They all move at --speed of the scroll (0.4; Learn's move at 0.7), so they drift by
    slower than the card. */
@@ -271,6 +290,8 @@ footer a { color: #FFFFFF; }
   .brand { font-size: 21px; }
   .brand img { width: 30px; height: 30px; }
   .nav a { padding: 6px 10px; font-size: 14px; }
+  .top:has(.language) { flex-wrap: wrap; gap: 8px; }
+  .language { font-size: 14px; }
   main { padding-top: 96px; }
   .card { padding: 34px 20px 28px; }
   .peek { width: 128px; top: -58px; right: 20px; }
@@ -278,5 +299,12 @@ footer a { color: #FFFFFF; }
   .home h1 { font-size: 34px; }
   .home .peek { width: 150px; top: -88px; }
   h2 { font-size: 21px; margin-top: 34px; }
+  h1:lang(ja) { font-size: 28px; }
   .contact { padding: 18px; }
+}
+
+/* The email button fits the smallest phones. */
+@media (max-width: 360px) {
+  .contact { padding: 14px; }
+  .contact .slab { padding: 11px 10px; font-size: 14px; }
 }

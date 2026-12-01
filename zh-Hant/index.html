@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Whatcha Vocab</title>
+  <meta name="description" content="用一張張圖片，學習身邊事物的英文單字。">
+  <meta name="theme-color" content="#2A5EC2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#214A9C" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="../img/icon.png">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <script src="../sky.js" defer></script>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="canonical" href="https://wz333.app/whatcha/zh-Hant/">
+  <link rel="alternate" hreflang="en" href="https://wz333.app/whatcha/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://wz333.app/whatcha/zh-Hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://wz333.app/whatcha/zh-Hant/">
+  <link rel="alternate" hreflang="ja" href="https://wz333.app/whatcha/ja/">
+  <link rel="alternate" hreflang="es" href="https://wz333.app/whatcha/es/">
+  <link rel="alternate" hreflang="ko" href="https://wz333.app/whatcha/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://wz333.app/whatcha/">
+  <script src="../lang.js"></script>
+</head>
+<body>
+
+  <header class="top">
+    <a class="brand" href="./"><img src="../img/icon.png" alt="">whatcha</a>
+    <nav class="nav" aria-label="頁面">
+      <a href="support/">支援</a>
+      <a href="privacy/">隱私權</a>
+      <select class="language" aria-label="語言">
+        <option value="../" lang="en">English</option>
+        <option value="../zh-Hans/" lang="zh-Hans">简体中文</option>
+        <option value="../zh-Hant/" lang="zh-Hant" selected>繁體中文</option>
+        <option value="../ja/" lang="ja">日本語</option>
+        <option value="../es/" lang="es">Español</option>
+        <option value="../ko/" lang="ko">한국어</option>
+      </select>
+    </nav>
+  </header>
+
+  <main>
+    <article class="card home">
+      <img class="peek" src="../img/mascot-hello.png" alt="" width="417" height="312">
+      <h1>Whatchamacallit?</h1>
+      <p class="lede">用一張張圖片，學習身邊事物的英文單字。適用於 iPhone。</p>
+      <div class="links">
+        <a class="slab" href="support/">取得協助</a>
+        <a class="slab" href="privacy/">隱私權政策</a>
+      </div>
+    </article>
+
+    <article class="card story" id="story">
+      <h2 class="title">Whatcha 背後的故事</h2>
+
+      <h3>1. 創作初衷</h3>
+      <p>Whatcha 源自我的一段親身經歷。</p>
+      <p>我來美國讀研究所之前，已經學了 20 多年英文。我深入學過文法，也學會了不少進階詞彙，包括 <em>obfuscate</em>（使模糊、混淆）和 <em>obsequious</em>（諂媚的）這類艱深的 GRE 單字。可是去超市買東西時，我卻發現自己連夾子的英文怎麼說都不知道——原來是 <em>tongs</em>。</p>
+      <p>這讓我意識到，在學業中掌握英文和在日常生活中使用英文，完全是兩回事。我想打造一款產品，幫助學習者快速彌補這個落差。</p>
+      <p>我還想重新思考自己過去的另一種學習方式。多年來，我一直把英文單字和中文翻譯放在一起背。結果每次回想單字時，我都會依賴中文翻譯。透過 Whatcha，我想嘗試一種更直接的方法：幫助學習者把英文單字與它們所代表的事物連結起來，而不必總是經過母語。</p>
+
+      <h3>2. 研究日常詞彙</h3>
+      <p>我希望 Whatcha 的詞彙能夠反映人們在日常生活中真正會遇到的事物，而不是單純照搬傳統的單字表。</p>
+      <p>為了建立最初的字庫，我研究了 Whole Foods、Safeway、Target 和 Amazon 等美國大型零售商的商品資訊和目錄，從中整理出 1,000 多種日常物品，從廚房用具、居家必需品，到食品雜貨和個人護理用品。</p>
+      <p>這份最初的字庫成為 Whatcha 的基礎。之後，我繼續把它擴展到日常生活的其他方面，包括動物、職業和標點符號。如今，App 已收錄 20 個類別的 2,000 多個詞條。</p>
+
+      <h3>3. 學習體驗背後的思考與用心</h3>
+      <p>身為獨立開發者，我在 Whatcha 的細節上花了很多心思。我希望每個設計決定都有其目的，真正對學習有幫助，而不只是為 App 增加更多功能。</p>
+      <p>以下幾個例子可以說明這個理念：</p>
+      <ul>
+        <li><strong>預設隱藏翻譯：</strong>我特意預設隱藏翻譯，只有學習者點一下翻譯按鈕時才會顯示。這樣可以鼓勵他們先透過圖片和英文說明理解單字，而不是馬上依賴母語。</li>
+        <li><strong>從錯誤答案中學習：</strong>我希望答錯也能成為學習的機會。當學習者選錯時，Whatcha 會提供回饋，幫助他們複習正確的單字，並強化單字與所代表事物之間的連結。這麼做是為了趁他們對題目還印象深刻時，幫助釐清誤解。</li>
+        <li><strong>用心的視覺設計：</strong>圖片是學習體驗的核心，因此我不只在意它們好不好看，也在意它們傳達了什麼。使用 AI 生成插圖時，我注意到它們很容易複製性別刻板印象：醫師常常被畫成男性，護理師則常常被畫成女性。我不希望這些預設成為學習體驗的一部分。這也影響了我的另一個決定：為 Whatcha 設計一個中性的吉祥物。</li>
+      </ul>
+
+      <h3>4. 為不同語言和地區打造</h3>
+      <p>我也希望 Whatcha 能展現不同英語地區之間的差異。因此，我分別製作了美式、英式和澳洲英文版本。它們並不只是發音選項不同：每個版本都有符合當地習慣的詞彙和發音，學習進度也各自獨立。</p>
+      <p>例如，美式英文通常稱為 <em>stroller</em> 的嬰兒推車，在澳洲英文中可能叫 <em>pram</em>，在英式英文中則可能叫 <em>pushchair</em>。我希望學習者能接觸到在自己身邊更可能聽到和用到的單字。</p>
+      <p>展望未來，我希望根據使用者的意見回饋，讓 Whatcha 支援更多語言，例如法文和德文。建立這些字庫時，我也想採用同樣的方法：從相關地區的日常生活出發，研究人們在當地會遇到的事物，並以人們實際的說法來建構詞彙。每種語言的字庫都應該有自己的在地脈絡，而不只是翻譯現有的英文單字表。</p>
+    </article>
+  </main>
+
+  <footer>
+    <span>© 2026 Whatcha</span>
+    <a href="mailto:whatcha.support@gmail.com">whatcha.support@gmail.com</a>
+  </footer>
+</body>
+</html>

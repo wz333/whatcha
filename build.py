@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Builds the translated Support and Privacy pages.
+"""Builds the translated home, Support and Privacy pages.
 
-The English pages (support/index.html, privacy/index.html) are the source. Each piece of
+The English pages (index.html, support/index.html, privacy/index.html) are the source. Each piece of
 text in them is looked up in i18n/<code>.json (English text -> translation, with its links
-and bold kept) and the result is written to <code>/support/ and <code>/privacy/. A missing
+and bold kept) and the result is written to <code>/, <code>/support/ and <code>/privacy/. A missing
 or unused translation, or one whose tags differ from the English, stops the build, so no
 page is left half translated. It also refreshes the language menu and the alternate links
 in the English pages.
 
-Run `python3 build.py` after editing either English page or a translation.
+Run `python3 build.py` after editing an English page or a translation.
 `python3 build.py --list` prints the English texts in order.
 """
 import json
@@ -18,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 SITE = "https://wz333.app/whatcha"
-PAGES = ["support", "privacy"]
+# Each page's folder; the home page's is the top one.
+PAGES = ["support/", "privacy/", ""]
 LANGUAGES = {
     "en": "English",
     "zh-Hans": "简体中文",
@@ -59,11 +60,11 @@ def bare(page):
 
 
 def address(code, name):
-    return f"{SITE}/{name}/" if code == "en" else f"{SITE}/{code}/{name}/"
+    return f"{SITE}/{name}" if code == "en" else f"{SITE}/{code}/{name}"
 
 
 def finish(page, code, name):
-    up = "../" if code == "en" else "../../"
+    up = "../" * (name.count("/") + (code != "en"))
     head = f'  <link rel="canonical" href="{address(code, name)}">\n'
     for other in LANGUAGES:
         head += f'  <link rel="alternate" hreflang="{other}" href="{address(other, name)}">\n'
@@ -72,7 +73,7 @@ def finish(page, code, name):
     page = page.replace("</head>", head + "</head>", 1)
     menu = f'      <select class="language" aria-label="{MENU[code]}">\n'
     for other, title in LANGUAGES.items():
-        path = f"{up}{name}/" if other == "en" else f"{up}{other}/{name}/"
+        path = (f"{up}{name}" if other == "en" else f"{up}{other}/{name}") or "./"
         chosen = " selected" if other == code else ""
         menu += f'        <option value="{path}" lang="{other}"{chosen}>{title}</option>\n'
     menu += "      </select>\n"
@@ -110,9 +111,8 @@ def main():
 
             page = TEXT.sub(translate, page)
             page = page.replace('<html lang="en">', f'<html lang="{code}">')
-            # One folder deeper; the other page is still beside this one, but the home page isn't.
-            page = re.sub(r'(src|href)="\.\./(img/|sky\.js|style\.css|")',
-                          lambda m: f'{m[1]}="../../{m[2]}', page)
+            # One folder deeper than the shared files; the pages link to each other as they did.
+            page = re.sub(r'(src|href)="((?:\.\./)*)(img/|sky\.js|style\.css)', r'\1="../\2\3', page)
             built[ROOT / code / name / "index.html"] = finish(page, code, name)
     if problems:
         sys.exit("\n".join(problems))

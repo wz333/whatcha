@@ -87,7 +87,7 @@ a { color: var(--blue); text-underline-offset: 2px; }
 .nav a:hover { background: rgba(255, 255, 255, 0.14); }
 .nav a[aria-current="page"] { background: #0B1A3E; color: #FAF8F3; }
 
-/* The language menu on Support and Privacy. */
+/* The language menu. */
 .language {
   appearance: none;
   -webkit-appearance: none;
@@ -303,8 +303,12 @@ footer a { color: #FFFFFF; }
   .contact { padding: 18px; }
 }
 
-/* The email button fits the smallest phones. */
+/* No heading leaves a lone character on its last line. */
+h1, h2, h3 { text-wrap: balance; }
+
+/* The home title and the email button fit the smallest phones. */
 @media (max-width: 360px) {
+  .home h1 { font-size: 28px; }
   .contact { padding: 14px; }
   .contact .slab { padding: 11px 10px; font-size: 14px; }
 }

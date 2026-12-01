@@ -15,7 +15,7 @@ else; the app's source stays private.
 index.html          A home page linking the two, with the story behind Whatcha.
 support/index.html  Contact email and common questions.
 privacy/index.html  The privacy policy.
-<code>/              Both pages in zh-Hans, zh-Hant, ja, es and ko. Built by build.py: don't edit.
+<code>/              All three pages in zh-Hans, zh-Hant, ja, es and ko. Built by build.py: don't edit.
 i18n/<code>.json    Their translations: the English text and what it becomes.
 build.py            Builds the translated pages, and the language menus, from the English ones.
 lang.js             The language menu; sends visitors from the English addresses to their language.
@@ -26,7 +26,7 @@ img/                The app icon and two mascot poses, from the app's asset cata
 
 Preview with `python3 -m http.server 8780` here.
 
-After editing the Support or Privacy page, update each `i18n/<code>.json` to match (its effective
+After editing an English page, update each `i18n/<code>.json` to match (its effective
 date too) and run `python3 build.py`, which stops on anything missing, left over or with different
 links or bold. Labels quoted from the app match its `Localizable.xcstrings`.
 

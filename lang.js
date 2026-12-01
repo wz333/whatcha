@@ -1,4 +1,4 @@
-// The language menu, and opening Support and Privacy in the visitor's language. Only the
+// The language menu, and opening the pages in the visitor's language. Only the
 // English addresses (the ones the app and the App Store link to) send a visitor on: to the
 // language last chosen from the menu, else the first of the browser's that has a page.
 // A translated address always shows its own language.
@@ -26,7 +26,9 @@
       : (navigator.languages || [navigator.language || "en"]).map(code).find(Boolean);
     if (wanted && wanted !== "en") {
       const page = location.pathname.match(/\/(support|privacy)(?:\/|\/index\.html)?$/);
-      if (page) location.replace(new URL(`../${wanted}/${page[1]}/`, location.href.replace(/[?#].*$/, "")) + location.hash);
+      // The home page's languages are in folders beside it.
+      const path = page ? `../${wanted}/${page[1]}/` : `./${wanted}/`;
+      location.replace(new URL(path, location.href.replace(/[?#].*$/, "")) + location.hash);
     }
   }
 

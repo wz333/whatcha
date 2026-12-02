@@ -1,6 +1,6 @@
 # Whatcha — support pages
 
-The Support and Privacy Policy pages for Whatcha, the iPhone app that teaches English
+The Support and Privacy Policy pages for Whatcha, the app (iPhone and Android) that teaches English
 words for everyday things. Served by GitHub Pages under the wz333.app domain:
 
 - <https://wz333.app/whatcha/support/> — Support URL

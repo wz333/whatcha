@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Builds the translated home, Support and Privacy pages.
+"""Builds the translated home, Support, Privacy and Delete account pages.
 
-The English pages (index.html, support/index.html, privacy/index.html) are the source. Each piece of
+The English pages (index.html, support/index.html, privacy/index.html,
+delete-account/index.html) are the source. Each piece of
 text in them is looked up in i18n/<code>.json (English text -> translation, with its links
-and bold kept) and the result is written to <code>/, <code>/support/ and <code>/privacy/. A missing
+and bold kept) and the result is written to <code>/ and its support/, privacy/ and delete-account/. A missing
 or unused translation, or one whose tags differ from the English, stops the build, so no
 page is left half translated. It also refreshes the language menu and the alternate links
 in the English pages.
@@ -19,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SITE = "https://wz333.app/whatcha"
 # Each page's folder; the home page's is the top one.
-PAGES = ["support/", "privacy/", ""]
+PAGES = ["support/", "privacy/", "delete-account/", ""]
 LANGUAGES = {
     "en": "English",
     "zh-Hans": "简体中文",

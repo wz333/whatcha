@@ -25,7 +25,7 @@
       ? saved
       : (navigator.languages || [navigator.language || "en"]).map(code).find(Boolean);
     if (wanted && wanted !== "en") {
-      const page = location.pathname.match(/\/(support|privacy)(?:\/|\/index\.html)?$/);
+      const page = location.pathname.match(/\/(support|privacy|delete-account)(?:\/|\/index\.html)?$/);
       // The home page's languages are in folders beside it.
       const path = page ? `../${wanted}/${page[1]}/` : `./${wanted}/`;
       location.replace(new URL(path, location.href.replace(/[?#].*$/, "")) + location.hash);
